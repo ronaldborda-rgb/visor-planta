@@ -569,6 +569,8 @@ const IS_EXPORT = !!document.getElementById('meta');
 if (!IS_EXPORT) {
   const host = document.createElement('div'); host.id = 'gateHost'; document.documentElement.appendChild(host);
   const root = host.attachShadow({mode:'open'});
+  /* Los atajos del visor (teclas 1-7, M, R, P...) no deben capturar lo que se escribe en el acceso: dentro del Shadow DOM el destino del evento es el host y no un INPUT */
+  ['keydown','keyup','keypress'].forEach(t => host.addEventListener(t, e => e.stopPropagation()));
   root.innerHTML = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :host{all:initial}
