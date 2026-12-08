@@ -1,0 +1,6 @@
+{
+  "appId": "com.rbvisor3d.app",
+  "appName": "RBvisor3D",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
