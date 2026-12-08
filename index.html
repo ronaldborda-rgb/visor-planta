@@ -577,6 +577,9 @@ if (!IS_EXPORT) {
 *{box-sizing:border-box}
 .wrap{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 14px 14px;color:#1b2630;font:15px/1.5 'IBM Plex Sans','Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(900px 500px at 15% 10%,#dbe5ee,transparent 60%),linear-gradient(160deg,#c9d6e2,#a9bccd)}
 .wrap.top{justify-content:flex-start}
+/* centrado seguro: si el contenido es más alto que la pantalla se desplaza completo y nada se recorta ni se encoge */
+.wrap{justify-content:flex-start}.wrap>*{flex-shrink:0}.wrap:not(.top)>:first-child{margin-top:auto}.wrap:not(.top)>.copy:last-child{margin-bottom:auto}.wrap:not(.top)>:last-child:not(.copy){margin-bottom:auto}
+@media(max-width:520px){.wrap{padding:12px 8px 10px}.bar-app{flex-wrap:nowrap;gap:8px;padding:10px 12px}.bar-app .nm{font-size:15px;min-width:0}.bar-app .hs{display:none}.bar-app .btn.sm{padding:0 10px;min-width:44px;justify-content:center}}
 svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .auth{width:100%;max-width:880px;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(27,38,48,.06),0 12px 32px rgba(27,38,48,.18);overflow:hidden}
 .auth.single{max-width:440px;grid-template-columns:1fr}
@@ -1010,7 +1013,7 @@ ${msg ? `<div class="msg e">${esc(msg)}</div>` : ''}
 
     const appBar = (extra = '') => `<div class="bar-app"><div class="nm">${LOGO(34)}RBvisor3D</div>${extra}
 <div class="who"><span class="av">${esc(initials(profile.name || profile.email))}</span><span class="hm">${esc(profile.name || profile.email)}</span></div>
-<button class="btn sm" id="acc">${ic('user')}<span class="hm">Mi cuenta</span></button><button class="btn sm" id="out">${ic('out')}Salir</button></div>`;
+<button class="btn sm" id="acc" aria-label="Mi cuenta">${ic('user')}<span class="hm">Mi cuenta</span></button><button class="btn sm" id="out" aria-label="Salir">${ic('out')}<span class="hs">Salir</span></button></div>`;
     const wireBar = back => { if ($('#out')) $('#out').onclick = () => sb.auth.signOut(); if ($('#acc')) $('#acc').onclick = () => accountView(back); };
 
     /* ===== Mis proyectos: pantallas ===== */
