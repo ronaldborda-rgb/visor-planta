@@ -1,0 +1,6 @@
+RBvisor3D · paquete para publicar (GitHub Pages)
+Sube TODOS estos archivos juntos a la raíz del repositorio público "visor-planta":
+index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png y .nojekyll
+Luego, en Supabase > Authentication > URL Configuration, agrega la dirección publicada (https://ronaldborda-rgb.github.io/visor-planta/) como Redirect URL.
+Instalar: Chrome/Edge (Windows y Android) > icono "Instalar"; iPhone: Compartir > Añadir a pantalla de inicio.
+Contiene login Supabase, Mis proyectos con versiones y el visor V3. Tu modelo 3D no se sube: se carga desde tu equipo.
